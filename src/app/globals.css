@@ -10,6 +10,10 @@
 /* 1. Tailwind CSS v4 engine */
 @import "tailwindcss";
 
+/* Configure dark mode to use data-theme="dark" attribute */
+@variant dark (&:is([data-theme="dark"] *));
+
+
 /* 2. Theme — surfaces first so color aliases can resolve */
 @import "../styles/theme/surfaces.css";
 @import "../styles/theme/colors.css";
