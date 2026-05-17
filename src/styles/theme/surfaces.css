@@ -1,0 +1,59 @@
+/* ============================================================
+   SURFACES (DARK MODE) — src/styles/theme/surfaces.css
+   Semantic surface variables that drive the light / dark theme.
+   Components reference these vars (--surface-*) so that a
+   single swap of these values changes the entire app's theme.
+   ============================================================ */
+
+/* --- Light mode (default) ---------------------------------- */
+:root {
+  --surface-bg:        #faf8f5;
+  --surface-fg:        #1e1612;
+  --surface-card:      #ffffff;
+  --surface-raised:    #f2ede5;
+  --surface-border:    #e5d9c9;
+  --surface-muted:     #f2ede5;
+  --surface-muted-fg:  #897264;
+  --surface-accent:    #c47e2a;
+  --surface-accent-fg: #ffffff;
+}
+
+/* --- System dark mode -------------------------------------- */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --surface-bg:        #1e1612;
+    --surface-fg:        #faf8f5;
+    --surface-card:      #291f1a;
+    --surface-raised:    #301f18;
+    --surface-border:    #443831;
+    --surface-muted:     #2e2017;
+    --surface-muted-fg:  #a0825c;
+    --surface-accent:    #d99a4e;
+    --surface-accent-fg: #1e1612;
+  }
+}
+
+/* --- Manual override via data-theme attribute -------------- */
+[data-theme="light"] {
+  --surface-bg:        #faf8f5;
+  --surface-fg:        #1e1612;
+  --surface-card:      #ffffff;
+  --surface-raised:    #f2ede5;
+  --surface-border:    #e5d9c9;
+  --surface-muted:     #f2ede5;
+  --surface-muted-fg:  #897264;
+  --surface-accent:    #c47e2a;
+  --surface-accent-fg: #ffffff;
+}
+
+[data-theme="dark"] {
+  --surface-bg:        #1e1612;
+  --surface-fg:        #faf8f5;
+  --surface-card:      #291f1a;
+  --surface-raised:    #301f18;
+  --surface-border:    #443831;
+  --surface-muted:     #2e2017;
+  --surface-muted-fg:  #a0825c;
+  --surface-accent:    #d99a4e;
+  --surface-accent-fg: #1e1612;
+}

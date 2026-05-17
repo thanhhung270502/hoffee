@@ -1,0 +1,67 @@
+/* ============================================================
+   EFFECTS — src/styles/theme/effects.css
+   Shadows, easing functions, durations, z-index scale,
+   breakpoints, and animation shorthand tokens.
+   ============================================================ */
+@theme {
+  /* Shadows */
+  --shadow-xs:    0 1px 2px 0 rgb(0 0 0 / 0.05);
+  --shadow-sm:    0 1px 3px 0 rgb(0 0 0 / 0.10), 0 1px 2px -1px rgb(0 0 0 / 0.10);
+  --shadow-md:    0 4px 6px -1px rgb(0 0 0 / 0.10), 0 2px 4px -2px rgb(0 0 0 / 0.10);
+  --shadow-lg:    0 10px 15px -3px rgb(0 0 0 / 0.10), 0 4px 6px -4px rgb(0 0 0 / 0.10);
+  --shadow-xl:    0 20px 25px -5px rgb(0 0 0 / 0.10), 0 8px 10px -6px rgb(0 0 0 / 0.10);
+  --shadow-2xl:   0 25px 50px -12px rgb(0 0 0 / 0.25);
+  --shadow-inner: inset 0 2px 4px 0 rgb(0 0 0 / 0.06);
+
+  /* Warm-tinted brand shadows */
+  --shadow-brand-sm: 0 2px 8px -1px rgb(196 126 42 / 0.25);
+  --shadow-brand-md: 0 4px 16px -2px rgb(196 126 42 / 0.30);
+  --shadow-brand-lg: 0 8px 32px -4px rgb(196 126 42 / 0.35);
+
+  /* Easing curves */
+  --ease-in:     cubic-bezier(0.4, 0, 1, 1);
+  --ease-out:    cubic-bezier(0, 0, 0.2, 1);
+  --ease-in-out: cubic-bezier(0.4, 0, 0.2, 1);
+  --ease-spring: cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  --ease-smooth: cubic-bezier(0.25, 0.46, 0.45, 0.94);
+
+  /* Durations */
+  --duration-75:   75ms;
+  --duration-100:  100ms;
+  --duration-150:  150ms;
+  --duration-200:  200ms;
+  --duration-300:  300ms;
+  --duration-500:  500ms;
+  --duration-700:  700ms;
+  --duration-1000: 1000ms;
+
+  /* Animation shorthands — used with animate-* utility classes */
+  --animate-fade-in:        fade-in 300ms var(--ease-out) both;
+  --animate-fade-up:        fade-up 400ms var(--ease-out) both;
+  --animate-fade-down:      fade-down 400ms var(--ease-out) both;
+  --animate-slide-in-right: slide-in-right 300ms var(--ease-out) both;
+  --animate-scale-in:       scale-in 200ms var(--ease-spring) both;
+  --animate-spin-slow:      spin 3s linear infinite;
+  --animate-pulse-soft:     pulse-soft 2s var(--ease-in-out) infinite;
+  --animate-shimmer:        shimmer 2s linear infinite;
+
+  /* Z-index scale */
+  --z-index-0:       0;
+  --z-index-10:      10;
+  --z-index-20:      20;
+  --z-index-30:      30;
+  --z-index-40:      40;
+  --z-index-50:      50;
+  --z-index-overlay: 100;
+  --z-index-modal:   200;
+  --z-index-toast:   300;
+  --z-index-tooltip: 400;
+
+  /* Breakpoints */
+  --breakpoint-xs:  480px;
+  --breakpoint-sm:  640px;
+  --breakpoint-md:  768px;
+  --breakpoint-lg:  1024px;
+  --breakpoint-xl:  1280px;
+  --breakpoint-2xl: 1536px;
+}

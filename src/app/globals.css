@@ -1,26 +1,31 @@
+/* ============================================================
+   GLOBALS — src/app/globals.css
+   Entry point. Import order matters:
+     1. Tailwind engine
+     2. Theme tokens  (surfaces must come before colors)
+     3. Base styles
+     4. Utilities & Components
+   ============================================================ */
+
+/* 1. Tailwind CSS v4 engine */
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+/* 2. Theme — surfaces first so color aliases can resolve */
+@import "../styles/theme/surfaces.css";
+@import "../styles/theme/colors.css";
+@import "../styles/theme/typography.css";
+@import "../styles/theme/spacing.css";
+@import "../styles/theme/effects.css";
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
+/* 3. Base */
+@import "../styles/base/keyframes.css";
+@import "../styles/base/reset.css";
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
+/* 4. Utilities */
+@import "../styles/utilities.css";
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
-}
+/* 5. Components */
+@import "../styles/components/button.css";
+@import "../styles/components/card.css";
+@import "../styles/components/form.css";
+@import "../styles/components/badge.css";

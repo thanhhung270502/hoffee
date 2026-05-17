@@ -1,0 +1,73 @@
+/* ============================================================
+   COLORS — src/styles/theme/colors.css
+   Brand palette + semantic surface token mappings.
+   All vars here generate Tailwind utility classes automatically
+   e.g. bg-brand-500, text-warm-900, border-espresso-200 …
+   ============================================================ */
+@theme {
+  /* Brand — warm coffee tones */
+  --color-brand-50:  #fdf8f2;
+  --color-brand-100: #f9edda;
+  --color-brand-200: #f2d9b4;
+  --color-brand-300: #e8bf85;
+  --color-brand-400: #d99a4e;
+  --color-brand-500: #c47e2a;
+  --color-brand-600: #a8651c;
+  --color-brand-700: #884f17;
+  --color-brand-800: #6b3d16;
+  --color-brand-900: #573317;
+  --color-brand-950: #301a09;
+
+  /* Warm neutrals */
+  --color-warm-50:  #faf8f5;
+  --color-warm-100: #f2ede5;
+  --color-warm-200: #e5d9c9;
+  --color-warm-300: #d1bea2;
+  --color-warm-400: #b89d79;
+  --color-warm-500: #a0825c;
+  --color-warm-600: #896950;
+  --color-warm-700: #715544;
+  --color-warm-800: #5c463a;
+  --color-warm-900: #4d3c32;
+  --color-warm-950: #291f1a;
+
+  /* Cream */
+  --color-cream-50:  #fffdf7;
+  --color-cream-100: #fff8e8;
+  --color-cream-200: #fef0ca;
+  --color-cream-300: #fde3a0;
+  --color-cream-400: #fbcf6a;
+  --color-cream-500: #f9b830;
+  --color-cream-600: #e9980f;
+  --color-cream-700: #c07809;
+  --color-cream-800: #985e0e;
+  --color-cream-900: #7c4d11;
+  --color-cream-950: #432806;
+
+  /* Espresso dark */
+  --color-espresso-50:  #f6f4f2;
+  --color-espresso-100: #ede8e3;
+  --color-espresso-200: #d8cfc6;
+  --color-espresso-300: #bcafa2;
+  --color-espresso-400: #9d8d7d;
+  --color-espresso-500: #897264;
+  --color-espresso-600: #73604f;
+  --color-espresso-700: #5e4e41;
+  --color-espresso-800: #4f4138;
+  --color-espresso-900: #443831;
+  --color-espresso-950: #1e1612;
+
+  /* Semantic surface token aliases
+     These point to CSS vars set in theme/surfaces.css so that
+     Tailwind utility classes (bg-background, text-foreground…)
+     automatically respond to light/dark mode. */
+  --color-background:        var(--surface-bg);
+  --color-foreground:        var(--surface-fg);
+  --color-surface:           var(--surface-card);
+  --color-surface-raised:    var(--surface-raised);
+  --color-border:            var(--surface-border);
+  --color-muted:             var(--surface-muted);
+  --color-muted-foreground:  var(--surface-muted-fg);
+  --color-accent:            var(--surface-accent);
+  --color-accent-foreground: var(--surface-accent-fg);
+}
