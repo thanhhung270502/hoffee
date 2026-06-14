@@ -36,7 +36,7 @@ export async function DashboardPage() {
       {/* Content */}
       <main className="max-w-5xl mx-auto px-6 py-14 space-y-6">
         {/* Welcome card */}
-        <div className="glass rounded-2xl p-8 shadow-lg shadow-warm-200/40 dark:shadow-espresso-950/40">
+        <div className="glass rounded-2xl p-8 shadow-lg shadow-neutral-300/40 dark:shadow-neutral-900/40">
           <div className="flex items-start gap-4">
             <div className="w-12 h-12 rounded-2xl bg-accent/10 border border-accent/20 flex items-center justify-center shrink-0 text-xl">
               ☕

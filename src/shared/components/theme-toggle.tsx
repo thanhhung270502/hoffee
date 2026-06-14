@@ -32,7 +32,7 @@ export function ThemeToggle() {
       id="theme-toggle"
       onClick={toggle}
       aria-label={`Switch to ${theme === "light" ? "dark" : "light"} mode`}
-      className="w-9 h-9 flex items-center justify-center rounded-xl text-warm-500 hover:text-warm-800 dark:text-warm-400 dark:hover:text-warm-100 hover:bg-warm-100 dark:hover:bg-warm-800/30 border border-transparent hover:border-warm-200 dark:hover:border-warm-700/30 transition-all duration-150"
+      className="w-9 h-9 flex items-center justify-center rounded-xl text-neutral-500 hover:text-neutral-700 dark:text-neutral-500 dark:hover:text-neutral-100 hover:bg-neutral-100 dark:hover:bg-neutral-700/30 border border-transparent hover:border-neutral-300 dark:hover:border-neutral-700/30 transition-all duration-150 cursor-pointer"
     >
       {theme === "light" ? (
         /* Moon icon */

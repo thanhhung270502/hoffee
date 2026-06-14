@@ -7,53 +7,53 @@
 
 /* --- Light mode (default) ---------------------------------- */
 :root {
-  --surface-bg:        #faf8f5;
-  --surface-fg:        #1e1612;
+  --surface-bg:        #F7F7F7;
+  --surface-fg:        #162320;
   --surface-card:      #ffffff;
-  --surface-raised:    #f2ede5;
-  --surface-border:    #e5d9c9;
-  --surface-muted:     #f2ede5;
-  --surface-muted-fg:  #897264;
-  --surface-accent:    #c47e2a;
+  --surface-raised:    #EAF1F0;
+  --surface-border:    #D5D7D6;
+  --surface-muted:     #EAF1F0;
+  --surface-muted-fg:  #798280;
+  --surface-accent:    #165A4A;
   --surface-accent-fg: #ffffff;
 }
 
 /* --- System dark mode -------------------------------------- */
 @media (prefers-color-scheme: dark) {
   :root {
-    --surface-bg:        #1e1612;
-    --surface-fg:        #faf8f5;
-    --surface-card:      #291f1a;
-    --surface-raised:    #301f18;
-    --surface-border:    #443831;
-    --surface-muted:     #2e2017;
-    --surface-muted-fg:  #a0825c;
-    --surface-accent:    #d99a4e;
-    --surface-accent-fg: #1e1612;
+    --surface-bg:        #162320;
+    --surface-fg:        #F7F7F7;
+    --surface-card:      #3B4744;
+    --surface-raised:    #1E2D2A;
+    --surface-border:    #3B4744;
+    --surface-muted:     #1E2D2A;
+    --surface-muted-fg:  #798280;
+    --surface-accent:    #82B9AE;
+    --surface-accent-fg: #162320;
   }
 }
 
 /* --- Manual override via data-theme attribute -------------- */
 [data-theme="light"] {
-  --surface-bg:        #faf8f5;
-  --surface-fg:        #1e1612;
+  --surface-bg:        #F7F7F7;
+  --surface-fg:        #162320;
   --surface-card:      #ffffff;
-  --surface-raised:    #f2ede5;
-  --surface-border:    #e5d9c9;
-  --surface-muted:     #f2ede5;
-  --surface-muted-fg:  #897264;
-  --surface-accent:    #c47e2a;
+  --surface-raised:    #EAF1F0;
+  --surface-border:    #D5D7D6;
+  --surface-muted:     #EAF1F0;
+  --surface-muted-fg:  #798280;
+  --surface-accent:    #165A4A;
   --surface-accent-fg: #ffffff;
 }
 
 [data-theme="dark"] {
-  --surface-bg:        #1e1612;
-  --surface-fg:        #faf8f5;
-  --surface-card:      #291f1a;
-  --surface-raised:    #301f18;
-  --surface-border:    #443831;
-  --surface-muted:     #2e2017;
-  --surface-muted-fg:  #a0825c;
-  --surface-accent:    #d99a4e;
-  --surface-accent-fg: #1e1612;
+  --surface-bg:        #162320;
+  --surface-fg:        #F7F7F7;
+  --surface-card:      #3B4744;
+  --surface-raised:    #1E2D2A;
+  --surface-border:    #3B4744;
+  --surface-muted:     #1E2D2A;
+  --surface-muted-fg:  #798280;
+  --surface-accent:    #82B9AE;
+  --surface-accent-fg: #162320;
 }

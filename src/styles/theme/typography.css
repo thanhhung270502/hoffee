@@ -5,10 +5,12 @@
    ============================================================ */
 @theme {
   /* Font families */
-  --font-sans:    "Inter", ui-sans-serif, system-ui, sans-serif;
-  --font-serif:   "Playfair Display", ui-serif, Georgia, serif;
-  --font-mono:    "JetBrains Mono", ui-monospace, "Cascadia Code", monospace;
-  --font-display: "Outfit", ui-sans-serif, system-ui, sans-serif;
+  --font-sans:        var(--font-helvetica), "Helvetica", ui-sans-serif, system-ui, sans-serif;
+  --font-serif:       ui-serif, Georgia, serif;
+  --font-mono:        ui-monospace, "Cascadia Code", monospace;
+  --font-display:     var(--font-helvetica), "Helvetica", ui-sans-serif, system-ui, sans-serif;
+  --font-compressed:  var(--font-helvetica-compressed), var(--font-helvetica), "Helvetica", sans-serif;
+  --font-rounded:     var(--font-helvetica-rounded), var(--font-helvetica), "Helvetica", sans-serif;
 
   /* Size scale */
   --font-size-2xs:  0.625rem;  /* 10px */

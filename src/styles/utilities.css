@@ -5,7 +5,7 @@
 @layer utilities {
   /* Gradient text */
   .text-gradient-brand {
-    background: linear-gradient(135deg, var(--color-brand-400), var(--color-cream-500));
+    background: linear-gradient(135deg, var(--color-primary-300), var(--color-primary-500));
     -webkit-background-clip: text;
     background-clip: text;
     -webkit-text-fill-color: transparent;
@@ -55,13 +55,13 @@
 
   /* Brand gradient backgrounds */
   .bg-gradient-brand {
-    background: linear-gradient(135deg, var(--color-brand-600), var(--color-brand-400));
+    background: linear-gradient(135deg, var(--color-primary-500), var(--color-primary-300));
   }
   .bg-gradient-warm {
-    background: linear-gradient(135deg, var(--color-warm-800), var(--color-espresso-700));
+    background: linear-gradient(135deg, var(--color-neutral-700), var(--color-neutral-500));
   }
   .bg-gradient-cream {
-    background: linear-gradient(135deg, var(--color-cream-100), var(--color-brand-100));
+    background: linear-gradient(135deg, var(--color-primary-100), var(--color-neutral-100));
   }
 
   /* Full-bleed layout escape */

@@ -13,10 +13,10 @@
   --shadow-2xl:   0 25px 50px -12px rgb(0 0 0 / 0.25);
   --shadow-inner: inset 0 2px 4px 0 rgb(0 0 0 / 0.06);
 
-  /* Warm-tinted brand shadows */
-  --shadow-brand-sm: 0 2px 8px -1px rgb(196 126 42 / 0.25);
-  --shadow-brand-md: 0 4px 16px -2px rgb(196 126 42 / 0.30);
-  --shadow-brand-lg: 0 8px 32px -4px rgb(196 126 42 / 0.35);
+  /* Primary-tinted brand shadows */
+  --shadow-brand-sm: 0 2px 8px -1px rgb(22 90 74 / 0.25);
+  --shadow-brand-md: 0 4px 16px -2px rgb(22 90 74 / 0.30);
+  --shadow-brand-lg: 0 8px 32px -4px rgb(22 90 74 / 0.35);
 
   /* Easing curves */
   --ease-in:     cubic-bezier(0.4, 0, 1, 1);

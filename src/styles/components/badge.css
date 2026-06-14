@@ -14,8 +14,8 @@
   }
 
   .badge-brand {
-    background-color: color-mix(in srgb, var(--color-brand-500) 15%, transparent);
-    color: var(--color-brand-700);
+    background-color: color-mix(in srgb, var(--color-primary-500) 15%, transparent);
+    color: var(--color-primary-500);
   }
 
   .badge-neutral {

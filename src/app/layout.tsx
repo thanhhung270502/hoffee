@@ -1,15 +1,48 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import localFont from "next/font/local";
 import "./globals.css";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
+const helvetica = localFont({
+  src: [
+    {
+      path: "../styles/font/helvetica-255/helvetica-light.ttf",
+      weight: "300",
+      style: "normal",
+    },
+    {
+      path: "../styles/font/helvetica-255/Helvetica.ttf",
+      weight: "400",
+      style: "normal",
+    },
+    {
+      path: "../styles/font/helvetica-255/Helvetica-Oblique.ttf",
+      weight: "400",
+      style: "italic",
+    },
+    {
+      path: "../styles/font/helvetica-255/Helvetica-Bold.ttf",
+      weight: "700",
+      style: "normal",
+    },
+    {
+      path: "../styles/font/helvetica-255/Helvetica-BoldOblique.ttf",
+      weight: "700",
+      style: "italic",
+    },
+  ],
+  variable: "--font-helvetica",
 });
 
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
+const helveticaCompressed = localFont({
+  src: "../styles/font/helvetica-255/helvetica-compressed.otf",
+  variable: "--font-helvetica-compressed",
+  weight: "400",
+});
+
+const helveticaRounded = localFont({
+  src: "../styles/font/helvetica-255/helvetica-rounded-bold.otf",
+  variable: "--font-helvetica-rounded",
+  weight: "700",
 });
 
 export const metadata: Metadata = {
@@ -39,7 +72,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
+      className={`${helvetica.variable} ${helveticaCompressed.variable} ${helveticaRounded.variable} h-full antialiased`}
       suppressHydrationWarning
     >
       <head>
