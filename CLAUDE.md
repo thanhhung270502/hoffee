@@ -6,6 +6,9 @@
 - **Language**: TypeScript (strict mode)
 - **Styling**: Tailwind CSS v4
 - **ORM**: Prisma v6 with PostgreSQL
+- **Auth**: JWT sessions via `jose` + `bcryptjs` for password hashing
+- **Forms**: `react-hook-form` v7 + `@hookform/resolvers` (Zod)
+- **Utilities**: `clsx` + `tailwind-merge` (via `cn()` helper), `server-only`
 - **Path alias**: `@/*` → `./src/*`
 
 > ⚠️ **Important**: Always read `node_modules/next/dist/docs/` before using any Next.js API. This version may differ significantly from your training data. Heed all deprecation notices.
@@ -15,12 +18,13 @@
 ## Commands
 
 ```bash
-npm run dev      # Start development server
-npm run build    # Production build
-npm run lint     # Run ESLint
+npm run dev              # Start development server
+npm run build            # Production build
+npm run lint             # Run ESLint
 npx prisma migrate dev   # Create and apply a new migration
 npx prisma generate      # Re-generate Prisma client after schema changes
 npx prisma studio        # Open Prisma Studio GUI
+npx prisma db seed       # Seed the database (admin + staff accounts)
 ```
 
 ---
@@ -48,13 +52,40 @@ Reusable cross-module code lives under `src/shared/`:
 
 ```
 src/shared/
-├── components/     # Generic UI components (Button, Input, Modal, etc.)
+├── components/
+│   ├── ui/               # Generic UI components (Button, Input, Typography, etc.)
+│   └── react-hook-form/  # RHF wrappers: FormProvider, RHFInput
 ├── constants/      # App-wide constants
 ├── enums/          # App-wide enums
 ├── hooks/          # Reusable hooks used across modules
 ├── types/          # Shared TypeScript types/interfaces
-└── utils/          # Generic utility functions
+└── utils/          # Generic utility functions (cn, etc.)
 ```
+
+#### Shared React Hook Form Components
+
+- **`FormProvider`** (`src/shared/components/react-hook-form/FormProvider.tsx`): Wraps `react-hook-form`'s `FormProvider` with a `<form>` element. Accepts `formMethods`, `onSubmit`, and `className`.
+- **`RHFInput`** (`src/shared/components/react-hook-form/RHFInput.tsx`): Controlled `Input` wrapper using `Controller`. Accepts `control`, `name`, `label`, and all standard `<input>` HTML attributes.
+
+Both are exported from `src/shared/components/react-hook-form/index.ts` and re-exported from `src/shared/components/index.ts`.
+
+#### `cn()` Utility
+
+Always use `cn()` from `@/shared/utils` to merge Tailwind classes:
+
+```ts
+import { cn } from "@/shared/utils";
+
+cn("base-class", condition && "conditional-class", className)
+```
+
+#### `Typography` Component
+
+Use `<Typography>` from `@/shared/components/ui` for all text rendering. It supports:
+
+- `variant`: `h1`–`h6`, `lead`, `body`, `small`, `caption`, `overline`, `code`
+- `color`: `default`, `muted`, `primary`, `accent`, `error`, `success`, `warning`
+- `as`: override the rendered HTML element
 
 ### Module Rules
 
@@ -68,18 +99,64 @@ src/shared/
   - Utilities/constants/enums: `kebab-case.ts`
 - **Avoid circular imports**: Never import from a sibling module's `components/`. Only import from `shared/` or a module's explicitly exported public API.
 
+### Hook Pattern with react-hook-form + Server Actions
+
+Hooks that submit forms use `react-hook-form` with `zodResolver` and call Server Actions via `useTransition`:
+
+```ts
+"use client";
+
+import { useTransition } from "react";
+import { useForm } from "react-hook-form";
+import { zodResolver } from "@hookform/resolvers/zod";
+import { mySchema } from "@/server/<domain>/<domain>.schema";
+import type { MyInput } from "@/server/<domain>/<domain>.schema";
+import { myAction } from "@/app/actions/<domain>";
+
+export const useMyForm = () => {
+  const [isPending, startTransition] = useTransition();
+
+  const methods = useForm<MyInput>({
+    resolver: zodResolver(mySchema),
+    defaultValues: { field: "" },
+  });
+  const { handleSubmit, setError } = methods;
+
+  const onSubmit = handleSubmit((data: MyInput) => {
+    startTransition(async () => {
+      const formData = new FormData();
+      formData.set("field", data.field);
+
+      const result = await myAction(undefined, formData);
+
+      if (result?.errors) {
+        // map field errors back via setError
+        return;
+      }
+      if (result?.message) {
+        setError("root", { message: result.message });
+      }
+    });
+  });
+
+  return { methods, onSubmit, isPending };
+};
+```
+
 ### Next.js App Router Conventions
 
 ```
 src/app/
-├── layout.tsx          # Root layout
-├── page.tsx            # Root route — imports from modules/<module>/pages/
-├── (group)/            # Route groups (no URL segment)
+├── layout.tsx            # Root layout
+├── page.tsx              # Root route — imports from modules/<module>/pages/
+├── actions/              # Server Actions — "use server" files per domain
+│   └── auth.ts           # signup, login, logout actions
+├── (group)/              # Route groups (no URL segment)
 │   └── <route>/
-│       └── page.tsx    # Route file — thin, only imports module page
+│       └── page.tsx      # Route file — thin, only imports module page
 └── api/
     └── <route>/
-        └── route.ts    # API route handler
+        └── route.ts      # API route handler
 ```
 
 - Route files (`page.tsx`) are thin wrappers — all real logic lives in module page components.
@@ -97,8 +174,100 @@ src/app/
 - **Client singleton**: `src/lib/prisma.ts` — always import from here, never instantiate `PrismaClient` directly elsewhere.
 - **Generated client**: `src/generated/prisma/` — do NOT manually edit files here.
 - **Migrations**: `prisma/migrations/` — always use `prisma migrate dev` (never edit migration SQL files manually).
+- **Seed**: `prisma/seed.ts` — run with `npx prisma db seed`. Seeds admin (`admin@hoffee.com`) and staff (`staff@hoffee.com`) accounts.
 
 After any schema change, always run `npx prisma generate` before starting the server.
+
+#### User Model & Roles
+
+The `User` model has a `role` field using the `UserRole` enum:
+
+```prisma
+enum UserRole {
+  CUSTOMER
+  STAFF
+  ADMIN
+}
+
+model User {
+  id        String   @id @default(cuid())
+  name      String
+  email     String   @unique
+  password  String
+  phone     String?
+  role      UserRole @default(CUSTOMER)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+```
+
+### Session Management
+
+Session handling lives in `src/lib/session.ts` (marked `server-only`). It uses JWT signed with `HS256` via `jose` and stores the token in an `httpOnly` cookie named `session`.
+
+- **`createSession(userId, role)`**: Creates and sets the session cookie (7-day expiry).
+- **`getSession()`**: Reads and decrypts the current session cookie. Returns `SessionPayload | null`.
+- **`deleteSession()`**: Clears the session cookie.
+- **`SessionPayload`**: `{ userId: string; role: string; expiresAt: Date }`
+
+Environment variable required: `SESSION_SECRET`.
+
+### Route Protection & RBAC
+
+`src/proxy.ts` handles route guarding and role-based redirects. It is called from `src/middleware.ts`.
+
+- **Public routes** (`/login`, `/signup`, `/`, `/shop`): Authenticated users are redirected to their role's home page.
+- **Protected routes**: Unauthenticated users are redirected to `/login?from=<pathname>`. Users with an unauthorized role are redirected to their role's home page.
+
+Role home pages:
+- `ADMIN` → `/admin`
+- `STAFF` → `/pos`
+- `CUSTOMER` → `/dashboard`
+
+### Server Actions Pattern
+
+Server Actions live in `src/app/actions/<domain>.ts` with `"use server"` at the top. They act as the bridge between Client Components and server-side services.
+
+```ts
+"use server";
+
+import { redirect } from "next/navigation";
+import { mySchema } from "@/server/<domain>/<domain>.schema";
+import { myService } from "@/server/<domain>/<domain>.service";
+import { AppError } from "@/lib/errors";
+import type { AuthFormState } from "@/server/<domain>/<domain>.schema";
+
+export async function myAction(
+  state: AuthFormState,
+  formData: FormData
+): Promise<AuthFormState> {
+  const parsed = mySchema.safeParse({
+    field: formData.get("field"),
+  });
+
+  if (!parsed.success) {
+    return { errors: parsed.error.flatten().fieldErrors };
+  }
+
+  try {
+    await myService(parsed.data);
+  } catch (err) {
+    if (err instanceof AppError) {
+      return { message: err.message };
+    }
+    return { message: "Something went wrong. Please try again." };
+  }
+
+  redirect("/destination");
+}
+```
+
+`AuthFormState` type (defined in the schema file):
+```ts
+export type AuthFormState =
+  | { errors?: Record<string, string[] | undefined>; message?: string }
+  | undefined;
+```
 
 ### Server Layer Pattern (Repository → Service → Controller)
 
@@ -154,7 +323,7 @@ export async function getUserOrThrow(id: string) {
 
 - Use **Zod** for all input validation.
 - Define schemas in `<domain>.schema.ts`.
-- Validate at the API route handler boundary (before calling services).
+- Validate at the Server Action or API route handler boundary (before calling services).
 - Export inferred types from schemas for reuse.
 
 ```ts
@@ -195,7 +364,7 @@ export async function POST(request: Request) {
 ### Error Handling
 
 - Define a shared `AppError` class in `src/lib/errors.ts` with a `statusCode` field.
-- Services throw `AppError`; route handlers catch it and return the correct HTTP status.
+- Services throw `AppError`; route handlers and Server Actions catch it and return the correct HTTP status or form error state.
 - Never expose raw Prisma errors or stack traces to clients.
 
 ### General Server Rules
