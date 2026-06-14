@@ -45,8 +45,9 @@ export async function login(
     return { errors: parsed.error.flatten().fieldErrors };
   }
 
+  let role: string;
   try {
-    await loginService(parsed.data);
+    role = await loginService(parsed.data);
   } catch (err) {
     if (err instanceof AppError) {
       return { message: err.message };
@@ -54,6 +55,8 @@ export async function login(
     return { message: "Something went wrong. Please try again." };
   }
 
+  if (role === "ADMIN") redirect("/admin");
+  if (role === "STAFF") redirect("/pos");
   redirect("/dashboard");
 }
 

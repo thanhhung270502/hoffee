@@ -1,97 +1,108 @@
 "use client";
 
-import { useActionState } from "react";
-import { login } from "@/app/actions/auth";
-import { ThemeToggle, Input, Button } from "@/shared/components";
-import type { AuthFormState } from "@/server/user/user.schema";
+import {
+  ThemeToggle,
+  Button,
+  RHFInput,
+  FormProvider,
+  Typography,
+} from "@/shared/components";
+import { useLogin } from "../hooks";
+import Image from "next/image";
 
 export function LoginPage() {
-  const [state, action, pending] = useActionState<AuthFormState, FormData>(
-    login,
-    undefined,
-  );
+  const { methods, onSubmit, isPending } = useLogin();
+  const {
+    control,
+    formState: { errors },
+  } = methods;
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-linear-to-br from-warm-100 via-cream-50 to-brand-50 dark:from-espresso-950 dark:via-espresso-900 dark:to-warm-950 relative overflow-hidden transition-colors duration-300">
+    <div className="min-h-screen flex items-center justify-center bg-linear-to-br from-neutral-100 via-primary-100 to-primary-100 dark:from-neutral-900 dark:via-neutral-900 dark:to-neutral-900 relative overflow-hidden transition-colors duration-300">
       {/* Decorative blobs */}
-      <div className="absolute top-0 left-1/4 w-96 h-96 bg-brand-300/30 dark:bg-brand-700/20 rounded-full blur-3xl pointer-events-none" />
-      <div className="absolute bottom-0 right-1/4 w-80 h-80 bg-cream-300/25 dark:bg-cream-800/15 rounded-full blur-3xl pointer-events-none" />
+      <div className="absolute top-0 left-1/4 w-96 h-96 bg-primary-300/30 dark:bg-primary-500/20 rounded-full blur-3xl pointer-events-none" />
+      <div className="absolute bottom-0 right-1/4 w-80 h-80 bg-primary-300/25 dark:bg-neutral-700/15 rounded-full blur-3xl pointer-events-none" />
 
       {/* Theme toggle — top right */}
       <div className="absolute top-4 right-4">
         <ThemeToggle />
       </div>
 
-      <div className="relative w-full max-w-md px-4">
-        {/* Logo */}
-        <div className="text-center mb-8">
-          <span className="text-4xl">☕</span>
-          <p className="mt-2 text-brand-600 dark:text-brand-400 text-xs font-semibold tracking-[0.2em] uppercase">
-            Hoffee
-          </p>
-        </div>
-
+      <div className="relative w-full max-w-sm px-4">
         {/* Card */}
-        <div className="glass rounded-2xl p-8 shadow-xl shadow-warm-300/30 dark:shadow-espresso-950/50">
+        <div className="glass flex flex-col gap-6 rounded-4xl p-12 shadow-xl shadow-neutral-300/30 dark:shadow-neutral-900/50">
+          <div className="flex items-center justify-center">
+            <Image
+              src="/images/logo.png"
+              alt="Hoffee"
+              width={140}
+              height={140}
+              className="text-center object-contain"
+            />
+          </div>
           {/* Header */}
-          <div className="mb-7 text-center">
-            <h1 className="text-2xl font-semibold text-foreground">
-              Welcome back
-            </h1>
-            <p className="text-sm text-muted-foreground mt-1">
-              Don&apos;t have an account?{" "}
-              <a
-                href="/signup"
-                className="text-accent hover:text-brand-500 dark:hover:text-brand-300 transition-colors font-medium"
-              >
-                Sign up
-              </a>
-            </p>
+          <div className="text-center">
+            <Typography variant="h2" color="default" className="font-bold">
+              Welcome back to
+              <br />
+              {"Hung's Roastery"}
+            </Typography>
+            <Typography variant="body" color="muted" className="mt-2">
+              Good coffee. Great moments.
+            </Typography>
           </div>
 
           {/* Global error */}
-          {state?.message && (
-            <div className="mb-5 px-4 py-3 rounded-xl bg-red-50 dark:bg-red-900/30 border border-red-200 dark:border-red-700/30 text-red-600 dark:text-red-400 text-sm">
-              {state.message}
+          {errors.root?.message && (
+            <div className="px-4 py-3 rounded-xl bg-red-50 dark:bg-red-900/30 border border-red-200 dark:border-red-700/30">
+              <Typography variant="small" color="error">
+                {errors.root.message}
+              </Typography>
             </div>
           )}
+          <FormProvider formMethods={methods} onSubmit={onSubmit}>
+            <div className="space-y-5">
+              <RHFInput
+                control={control}
+                name="email"
+                label="Email"
+                type="email"
+                placeholder="you@example.com"
+                autoComplete="email"
+                required
+              />
 
-          <form action={action} className="space-y-5">
-            <Input
-              label="Email address"
-              id="email"
-              name="email"
-              type="email"
-              placeholder="you@example.com"
-              autoComplete="email"
-              error={state?.errors?.email?.[0]}
-            />
+              <RHFInput
+                control={control}
+                name="password"
+                label="Password"
+                type="password"
+                placeholder="••••••••"
+                autoComplete="current-password"
+                required
+              />
 
-            <Input
-              label="Password"
-              id="password"
-              name="password"
-              type="password"
-              placeholder="••••••••"
-              autoComplete="current-password"
-              error={state?.errors?.password?.[0]}
-            />
-
-            <Button
-              id="login-submit"
-              type="submit"
-              loading={pending}
-              loadingText="Signing in…"
-              className="mt-1"
+              <Button
+                id="login-submit"
+                type="submit"
+                loading={isPending}
+                loadingText="Signing in…"
+                className="mt-1"
+              >
+                Sign in
+              </Button>
+            </div>
+          </FormProvider>
+          <Typography variant="small" color="muted" className="text-center">
+            Don&apos;t have an account?{" "}
+            <a
+              href="/signup"
+              className="text-accent hover:text-primary-500 dark:hover:text-primary-300 transition-colors font-medium"
             >
-              Sign in
-            </Button>
-          </form>
+              Sign up
+            </a>
+          </Typography>
         </div>
-
-        <p className="text-center text-muted-foreground text-xs mt-6">
-          Good coffee. Great moments.
-        </p>
       </div>
     </div>
   );

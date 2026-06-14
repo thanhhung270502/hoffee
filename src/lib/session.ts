@@ -4,6 +4,7 @@ import { cookies } from "next/headers";
 
 export type SessionPayload = {
   userId: string;
+  role: string;
   expiresAt: Date;
 };
 
@@ -33,9 +34,9 @@ export async function decrypt(
   }
 }
 
-export async function createSession(userId: string): Promise<void> {
+export async function createSession(userId: string, role: string): Promise<void> {
   const expiresAt = new Date(Date.now() + 7 * 24 * 60 * 60 * 1000);
-  const session = await encrypt({ userId, expiresAt });
+  const session = await encrypt({ userId, role, expiresAt });
   const cookieStore = await cookies();
 
   cookieStore.set("session", session, {

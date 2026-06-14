@@ -17,10 +17,10 @@ export async function signupService(input: SignupInput): Promise<void> {
     password: hashedPassword,
   });
 
-  await createSession(user.id);
+  await createSession(user.id, user.role);
 }
 
-export async function loginService(input: LoginInput): Promise<void> {
+export async function loginService(input: LoginInput): Promise<string> {
   const user = await findUserByEmail(input.email);
   if (!user) {
     throw new AppError("Invalid email or password.", 401);
@@ -31,7 +31,8 @@ export async function loginService(input: LoginInput): Promise<void> {
     throw new AppError("Invalid email or password.", 401);
   }
 
-  await createSession(user.id);
+  await createSession(user.id, user.role);
+  return user.role;
 }
 
 export async function logoutService(): Promise<void> {

@@ -23,9 +23,9 @@ const variantClasses: Record<ButtonVariant, string> = {
 };
 
 const sizeClasses: Record<ButtonSize, string> = {
-  sm: "py-1.5 px-3 text-xs rounded-lg",
-  md: "py-2.5 px-4 text-sm rounded-xl",
-  lg: "py-3 px-6 text-base rounded-xl",
+  sm: "py-1.5 px-3 text-xs rounded-full",
+  md: "py-2.5 px-4 text-sm rounded-full",
+  lg: "py-3 px-6 text-base rounded-full",
 };
 
 export function Button({

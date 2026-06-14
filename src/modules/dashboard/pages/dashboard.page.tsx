@@ -1,7 +1,7 @@
 import { getSession } from "@/lib/session";
 import { findUserById } from "@/server/user/user.repository";
 import { logout } from "@/app/actions/auth";
-import { ThemeToggle } from "@/shared/components/theme-toggle";
+import { ThemeToggle } from "@/shared/components/ThemeToggle";
 
 export async function DashboardPage() {
   const session = await getSession();
