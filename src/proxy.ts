@@ -1,7 +1,11 @@
 import { NextRequest, NextResponse } from "next/server";
 import { decrypt } from "@/lib/session";
 
-const PUBLIC_ROUTES = ["/login", "/signup", "/", "/shop"];
+// Routes where authenticated users should be redirected to their home page
+const AUTH_ONLY_ROUTES = ["/login", "/signup"];
+
+// Routes accessible to anyone, including authenticated users (no redirect)
+const PUBLIC_ROUTES = ["/", "/shop"];
 
 type RouteRule = {
   prefix: string;
@@ -30,16 +34,24 @@ export async function proxy(request: NextRequest): Promise<NextResponse> {
   const sessionCookie = request.cookies.get("session")?.value;
   const session = await decrypt(sessionCookie);
 
+  const isAuthOnlyRoute = AUTH_ONLY_ROUTES.some(
+    (r) => pathname === r || pathname.startsWith(`${r}/`)
+  );
+
   const isPublicRoute = PUBLIC_ROUTES.some(
     (r) => pathname === r || pathname.startsWith(`${r}/`)
   );
 
-  if (isPublicRoute) {
+  if (isAuthOnlyRoute) {
     if (session?.userId && session.role) {
       return NextResponse.redirect(
         new URL(getRoleHome(session.role), request.url)
       );
     }
+    return NextResponse.next();
+  }
+
+  if (isPublicRoute) {
     return NextResponse.next();
   }
 
