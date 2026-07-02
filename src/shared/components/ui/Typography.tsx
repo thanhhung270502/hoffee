@@ -49,7 +49,7 @@ const variantClasses: Record<TypographyVariant, string> = {
 const colorClasses: Record<TypographyColor, string> = {
   default: "text-foreground",
   muted: "text-muted-foreground",
-  primary: "text-primary-500 dark:text-primary-300",
+  primary: "text-primary-800 dark:text-primary-100",
   accent: "text-accent",
   error: "text-red-600 dark:text-red-400",
   success: "text-green-600 dark:text-green-400",

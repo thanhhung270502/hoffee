@@ -4,7 +4,7 @@
      1. Tailwind engine
      2. Theme tokens  (surfaces must come before colors)
      3. Base styles
-     4. Utilities & Components
+     4. Utilities
    ============================================================ */
 
 /* 1. Tailwind CSS v4 engine */
@@ -28,8 +28,6 @@
 /* 4. Utilities */
 @import "../styles/utilities.css";
 
-/* 5. Components */
-@import "../styles/components/button.css";
-@import "../styles/components/card.css";
-@import "../styles/components/form.css";
-@import "../styles/components/badge.css";
+/* Note: Component styles (button, badge, input, card) are now
+   defined as Tailwind utility classes directly in their .tsx files.
+   No component CSS imports needed. */

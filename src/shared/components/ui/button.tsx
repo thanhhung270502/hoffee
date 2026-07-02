@@ -1,3 +1,4 @@
+import { cn } from "@/shared/utils";
 import type { ButtonHTMLAttributes, ReactNode } from "react";
 
 type ButtonVariant = "primary" | "secondary" | "ghost" | "danger";
@@ -13,19 +14,31 @@ interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
 
 const variantClasses: Record<ButtonVariant, string> = {
   primary:
-    "bg-accent hover:bg-primary-500 dark:hover:bg-primary-500 active:bg-primary-500 text-accent-foreground shadow-lg shadow-primary-500/20",
+    "bg-accent text-accent-foreground font-semibold shadow-[var(--shadow-lime-sm)] " +
+    "hover:bg-lime-400 hover:shadow-[var(--shadow-lime-md)] " +
+    "active:scale-[0.97] active:bg-lime-300 " +
+    "transition-all duration-150",
   secondary:
-    "bg-surface hover:bg-neutral-100 dark:hover:bg-neutral-700 active:bg-neutral-300 dark:active:bg-neutral-700 text-foreground border border-border",
+    "bg-surface-raised text-foreground border border-border " +
+    "hover:bg-border " +
+    "active:scale-[0.97] " +
+    "transition-all duration-150",
   ghost:
-    "bg-transparent hover:bg-neutral-100 dark:hover:bg-neutral-700 active:bg-neutral-300 dark:active:bg-neutral-700 text-foreground",
+    "bg-transparent text-foreground " +
+    "hover:bg-surface-raised " +
+    "active:scale-[0.97] " +
+    "transition-all duration-150",
   danger:
-    "bg-red-500 hover:bg-red-600 active:bg-red-700 text-white shadow-lg shadow-red-500/20",
+    "bg-red-500 text-white font-semibold shadow-lg shadow-red-500/20 " +
+    "hover:bg-red-600 " +
+    "active:scale-[0.97] active:bg-red-700 " +
+    "transition-all duration-150",
 };
 
 const sizeClasses: Record<ButtonSize, string> = {
-  sm: "py-1.5 px-3 text-xs rounded-full",
-  md: "py-2.5 px-4 text-sm rounded-full",
-  lg: "py-3 px-6 text-base rounded-full",
+  sm: "py-1.5 px-4 text-xs rounded-full gap-1.5",
+  md: "py-2.5 px-5 text-sm rounded-lg gap-2",
+  lg: "py-3 px-7 text-base rounded-lg gap-2",
 };
 
 export function Button({
@@ -43,15 +56,15 @@ export function Button({
   return (
     <button
       disabled={isDisabled}
-      className={[
-        "w-full font-semibold transition-all duration-200",
-        "disabled:opacity-50 disabled:cursor-not-allowed",
+      className={cn(
+        "inline-flex items-center justify-center",
+        "font-semibold leading-none whitespace-nowrap select-none",
+        "border border-transparent",
+        "disabled:opacity-50 disabled:cursor-not-allowed disabled:pointer-events-none",
         variantClasses[variant],
         sizeClasses[size],
-        className ?? "",
-      ]
-        .join(" ")
-        .trim()}
+        className
+      )}
       {...props}
     >
       {loading && loadingText ? loadingText : children}

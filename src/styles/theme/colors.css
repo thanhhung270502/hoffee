@@ -2,20 +2,47 @@
    COLORS — src/styles/theme/colors.css
    Brand palette + semantic surface token mappings.
    All vars here generate Tailwind utility classes automatically
-   e.g. bg-primary-500, text-neutral-900, border-neutral-300 …
+   e.g. bg-primary-500, text-forest-900, border-lime-400 …
+
+   Auráve luxury palette:
+   • primary  = deep forest green spectrum
+   • lime     = acid-green accent (CTAs, highlights)
+   • cream    = warm ivory (light mode backgrounds)
    ============================================================ */
 @theme {
-  /* Primary — green */
-  --color-primary-500: #165A4A;
-  --color-primary-300: #82B9AE;
-  --color-primary-100: #EAF1F0;
+  /* Primary — deep forest green */
+  --color-primary-900: #061A10;
+  --color-primary-800: #0B2E1C;
+  --color-primary-700: #0D3322;
+  --color-primary-600: #143D28;
+  --color-primary-500: #1A4D33;
+  --color-primary-400: #255C40;
+  --color-primary-300: #3D7A58;
+  --color-primary-200: #6BAB85;
+  --color-primary-100: #B8DEC8;
+  --color-primary-50:  #EDF5E8;
+
+  /* Lime — acid green accent */
+  --color-lime-500: #A8F048;
+  --color-lime-400: #BDEF5F;
+  --color-lime-300: #D2F588;
+  --color-lime-200: #E5FAB8;
+  --color-lime-100: #F2FDD8;
+
+  /* Cream — warm ivory */
+  --color-cream-900: #0B2E1C;
+  --color-cream-700: #6B8F72;
+  --color-cream-500: #D4E8CC;
+  --color-cream-200: #EDF5E8;
+  --color-cream-100: #F5EED7;
+  --color-cream-50:  #FDF9EF;
 
   /* Neutral */
-  --color-neutral-900: #162320;
-  --color-neutral-700: #3B4744;
-  --color-neutral-500: #798280;
-  --color-neutral-300: #D5D7D6;
-  --color-neutral-100: #F7F7F7;
+  --color-neutral-900: #0B2E1C;
+  --color-neutral-700: #255C40;
+  --color-neutral-500: #7BAF88;
+  --color-neutral-300: #D4E8CC;
+  --color-neutral-100: #F0F4EC;
 
   /* Semantic surface token aliases
      These point to CSS vars set in theme/surfaces.css so that

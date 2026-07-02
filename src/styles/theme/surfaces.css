@@ -3,57 +3,61 @@
    Semantic surface variables that drive the light / dark theme.
    Components reference these vars (--surface-*) so that a
    single swap of these values changes the entire app's theme.
+
+   Palette inspired by Auráve luxury skincare aesthetic:
+   • Light: cream / ivory warmth
+   • Dark:  deep forest green + lime acid-green accent
    ============================================================ */
 
 /* --- Light mode (default) ---------------------------------- */
 :root {
-  --surface-bg:        #F7F7F7;
-  --surface-fg:        #162320;
-  --surface-card:      #ffffff;
-  --surface-raised:    #EAF1F0;
-  --surface-border:    #D5D7D6;
-  --surface-muted:     #EAF1F0;
-  --surface-muted-fg:  #798280;
-  --surface-accent:    #165A4A;
-  --surface-accent-fg: #ffffff;
+  --surface-bg:        #F5EED7;
+  --surface-fg:        #0B2E1C;
+  --surface-card:      #FFFFFF;
+  --surface-raised:    #EDF5E8;
+  --surface-border:    #D4E8CC;
+  --surface-muted:     #EDF5E8;
+  --surface-muted-fg:  #6B8F72;
+  --surface-accent:    #A8F048;
+  --surface-accent-fg: #0B2E1C;
 }
 
 /* --- System dark mode -------------------------------------- */
 @media (prefers-color-scheme: dark) {
   :root {
-    --surface-bg:        #162320;
-    --surface-fg:        #F7F7F7;
-    --surface-card:      #3B4744;
-    --surface-raised:    #1E2D2A;
-    --surface-border:    #3B4744;
-    --surface-muted:     #1E2D2A;
-    --surface-muted-fg:  #798280;
-    --surface-accent:    #82B9AE;
-    --surface-accent-fg: #162320;
+    --surface-bg:        #0D3322;
+    --surface-fg:        #F0F4EC;
+    --surface-card:      #143D28;
+    --surface-raised:    #1A4D33;
+    --surface-border:    #255C40;
+    --surface-muted:     #1A4D33;
+    --surface-muted-fg:  #7BAF88;
+    --surface-accent:    #A8F048;
+    --surface-accent-fg: #0B2E1C;
   }
 }
 
 /* --- Manual override via data-theme attribute -------------- */
 [data-theme="light"] {
-  --surface-bg:        #F7F7F7;
-  --surface-fg:        #162320;
-  --surface-card:      #ffffff;
-  --surface-raised:    #EAF1F0;
-  --surface-border:    #D5D7D6;
-  --surface-muted:     #EAF1F0;
-  --surface-muted-fg:  #798280;
-  --surface-accent:    #165A4A;
-  --surface-accent-fg: #ffffff;
+  --surface-bg:        #F5EED7;
+  --surface-fg:        #0B2E1C;
+  --surface-card:      #FFFFFF;
+  --surface-raised:    #EDF5E8;
+  --surface-border:    #D4E8CC;
+  --surface-muted:     #EDF5E8;
+  --surface-muted-fg:  #6B8F72;
+  --surface-accent:    #A8F048;
+  --surface-accent-fg: #0B2E1C;
 }
 
 [data-theme="dark"] {
-  --surface-bg:        #162320;
-  --surface-fg:        #F7F7F7;
-  --surface-card:      #3B4744;
-  --surface-raised:    #1E2D2A;
-  --surface-border:    #3B4744;
-  --surface-muted:     #1E2D2A;
-  --surface-muted-fg:  #798280;
-  --surface-accent:    #82B9AE;
-  --surface-accent-fg: #162320;
+  --surface-bg:        #0D3322;
+  --surface-fg:        #F0F4EC;
+  --surface-card:      #143D28;
+  --surface-raised:    #1A4D33;
+  --surface-border:    #255C40;
+  --surface-muted:     #1A4D33;
+  --surface-muted-fg:  #7BAF88;
+  --surface-accent:    #A8F048;
+  --surface-accent-fg: #0B2E1C;
 }
