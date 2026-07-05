@@ -4,6 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { cn } from "@/shared/utils";
 import { Typography } from "@/shared/components/ui";
+import { logout } from "@/app/actions/auth";
 import type { ReactNode } from "react";
 
 const navItems = [
@@ -48,13 +49,14 @@ export function AdminLayout({ children }: AdminLayoutProps) {
           })}
         </nav>
         <div className="px-3 py-4 border-t border-border">
-          <form action="/api/auth/logout" method="post">
-            <Link
-              href="/login"
-              className="flex items-center px-3 py-2 rounded-xl text-sm font-medium text-muted-foreground hover:bg-neutral-100 dark:hover:bg-neutral-700 hover:text-foreground transition-colors"
+          <form action={logout}>
+            <button
+              id="admin-logout-btn"
+              type="submit"
+              className="w-full flex items-center px-3 py-2 rounded-xl text-sm font-medium text-muted-foreground hover:bg-neutral-100 dark:hover:bg-neutral-700 hover:text-foreground transition-colors"
             >
               Sign out
-            </Link>
+            </button>
           </form>
         </div>
       </aside>

@@ -8,7 +8,7 @@
   --font-sans:        var(--font-helvetica), "Helvetica", ui-sans-serif, system-ui, sans-serif;
   --font-serif:       ui-serif, Georgia, serif;
   --font-mono:        ui-monospace, "Cascadia Code", monospace;
-  --font-display:     var(--font-helvetica), "Helvetica", ui-sans-serif, system-ui, sans-serif;
+  --font-display:     var(--font-source-serif-4), ui-serif, Georgia, serif;
   --font-compressed:  var(--font-helvetica-compressed), var(--font-helvetica), "Helvetica", sans-serif;
   --font-rounded:     var(--font-helvetica-rounded), var(--font-helvetica), "Helvetica", sans-serif;
 

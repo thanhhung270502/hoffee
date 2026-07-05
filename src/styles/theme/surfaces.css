@@ -1,25 +1,25 @@
 /* ============================================================
-   SURFACES (DARK MODE) — src/styles/theme/surfaces.css
+   SURFACES — src/styles/theme/surfaces.css
    Semantic surface variables that drive the light / dark theme.
    Components reference these vars (--surface-*) so that a
    single swap of these values changes the entire app's theme.
 
-   Palette inspired by Auráve luxury skincare aesthetic:
-   • Light: cream / ivory warmth
+   Palette:
+   • Light: warm white — high contrast, readable, coffee-warm
    • Dark:  deep forest green + lime acid-green accent
    ============================================================ */
 
 /* --- Light mode (default) ---------------------------------- */
 :root {
-  --surface-bg:        #F5EED7;
-  --surface-fg:        #0B2E1C;
-  --surface-card:      #FFFFFF;
-  --surface-raised:    #EDF5E8;
-  --surface-border:    #D4E8CC;
-  --surface-muted:     #EDF5E8;
-  --surface-muted-fg:  #6B8F72;
-  --surface-accent:    #A8F048;
-  --surface-accent-fg: #0B2E1C;
+  --surface-bg:        #FAF8F5;   /* warm off-white — easy on the eyes      */
+  --surface-fg:        #1C1917;   /* rich stone-950 — high contrast text     */
+  --surface-card:      #FFFFFF;   /* pure white cards                        */
+  --surface-raised:    #F5F2EE;   /* warm gray-50 — subtle elevation         */
+  --surface-border:    #E7E2DA;   /* warm gray-200 — visible but soft        */
+  --surface-muted:     #F0EDE8;   /* warm gray-100                           */
+  --surface-muted-fg:  #78716C;   /* stone-500 — 4.6:1 contrast on white ✓  */
+  --surface-accent:    #16A34A;   /* green-600 — readable on light bg ✓      */
+  --surface-accent-fg: #FFFFFF;   /* white text on green accent              */
 }
 
 /* --- System dark mode -------------------------------------- */
@@ -31,7 +31,7 @@
     --surface-raised:    #1A4D33;
     --surface-border:    #255C40;
     --surface-muted:     #1A4D33;
-    --surface-muted-fg:  #7BAF88;
+    --surface-muted-fg:  #86EFAC;   /* green-300 — readable on dark green ✓ */
     --surface-accent:    #A8F048;
     --surface-accent-fg: #0B2E1C;
   }
@@ -39,15 +39,15 @@
 
 /* --- Manual override via data-theme attribute -------------- */
 [data-theme="light"] {
-  --surface-bg:        #F5EED7;
-  --surface-fg:        #0B2E1C;
+  --surface-bg:        #FAF8F5;
+  --surface-fg:        #1C1917;
   --surface-card:      #FFFFFF;
-  --surface-raised:    #EDF5E8;
-  --surface-border:    #D4E8CC;
-  --surface-muted:     #EDF5E8;
-  --surface-muted-fg:  #6B8F72;
-  --surface-accent:    #A8F048;
-  --surface-accent-fg: #0B2E1C;
+  --surface-raised:    #F5F2EE;
+  --surface-border:    #E7E2DA;
+  --surface-muted:     #F0EDE8;
+  --surface-muted-fg:  #78716C;
+  --surface-accent:    #16A34A;
+  --surface-accent-fg: #FFFFFF;
 }
 
 [data-theme="dark"] {
@@ -57,7 +57,7 @@
   --surface-raised:    #1A4D33;
   --surface-border:    #255C40;
   --surface-muted:     #1A4D33;
-  --surface-muted-fg:  #7BAF88;
+  --surface-muted-fg:  #86EFAC;
   --surface-accent:    #A8F048;
   --surface-accent-fg: #0B2E1C;
 }

@@ -1,6 +1,16 @@
 import type { Metadata } from "next";
+import { Source_Serif_4 } from "next/font/google";
 import localFont from "next/font/local";
+import { ThemeScript } from "@/shared/components/ThemeScript";
 import "./globals.css";
+
+const sourceSerif4 = Source_Serif_4({
+  subsets: ["latin"],
+  weight: ["400", "600", "700"],
+  style: ["normal", "italic"],
+  variable: "--font-source-serif-4",
+  display: "swap",
+});
 
 const helvetica = localFont({
   src: [
@@ -50,20 +60,6 @@ export const metadata: Metadata = {
   description: "Your personal coffee experience.",
 };
 
-// Inline script to set data-theme before first paint — prevents flash
-const themeScript = `
-(function(){
-  try {
-    var t = localStorage.getItem('hoffee-theme');
-    if (t === 'dark' || (!t && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
-      document.documentElement.setAttribute('data-theme', 'dark');
-    } else {
-      document.documentElement.setAttribute('data-theme', 'light');
-    }
-  } catch(e){}
-})();
-`;
-
 export default function RootLayout({
   children,
 }: Readonly<{
@@ -72,13 +68,11 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${helvetica.variable} ${helveticaCompressed.variable} ${helveticaRounded.variable} h-full antialiased`}
+      className={`${helvetica.variable} ${helveticaCompressed.variable} ${helveticaRounded.variable} ${sourceSerif4.variable} h-full antialiased`}
       suppressHydrationWarning
     >
-      <head>
-        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
-      </head>
       <body className="min-h-full flex flex-col bg-background text-foreground transition-colors duration-200">
+        <ThemeScript />
         {children}
       </body>
     </html>
